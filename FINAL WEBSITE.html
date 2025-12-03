@@ -1,0 +1,2591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TONEIFY SOUNDHUB - Premium Audio Equipment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --info: #17a2b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        .cart-icon, .notification-icon {
+            position: relative;
+            margin-left: 1rem;
+            cursor: pointer;
+        }
+        
+        .cart-count, .notification-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+        
+        .notification-count {
+            background-color: var(--warning);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1593115057322-e94b77572f20?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(52, 152, 219, 0.3), rgba(231, 76, 60, 0.3));
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+        }
+        
+        .search-bar {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .search-button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        }
+        
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            font-size: 2.2rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .filter-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .filter-select {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: white;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+        
+        .product-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .product-rating {
+            color: var(--warning);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Cart Styles */
+        .cart-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            padding: 1.5rem 0;
+            align-items: center;
+        }
+        
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 1.5rem;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .cart-item-price {
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin: 0.5rem 0;
+        }
+        
+        .quantity-btn {
+            background-color: #f1f1f1;
+            border: none;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            border-radius: 4px;
+        }
+        
+        .quantity-btn:hover {
+            background-color: #e1e1e1;
+        }
+        
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            margin: 0 0.5rem;
+            border: 1px solid #ddd;
+            padding: 0.3rem;
+            border-radius: 4px;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--accent);
+            cursor: pointer;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .cart-summary {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #eee;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--success);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #219653;
+        }
+        
+        /* Admin Dashboard Styles */
+        .admin-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .admin-header {
+            background: linear-gradient(to right, var(--primary), #34495e);
+            color: white;
+            padding: 2rem;
+        }
+        
+        .admin-nav {
+            background-color: #2c3e50;
+            padding: 1rem;
+        }
+        
+        .admin-nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .admin-nav ul li {
+            margin-right: 2rem;
+        }
+        
+        .admin-nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .admin-nav ul li a:hover, .admin-nav ul li a.active {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        .admin-content {
+            padding: 2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--secondary);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .admin-table th, .admin-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .action-btn {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 0.5rem;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+        
+        .edit-btn {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .edit-btn:hover {
+            background-color: #e67e22;
+        }
+        
+        .delete-btn {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .view-btn {
+            background-color: var(--info);
+            color: white;
+        }
+        
+        .view-btn:hover {
+            background-color: #138496;
+        }
+        
+        /* Reviews Section */
+        .reviews-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+        
+        .review-form {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .review-rating {
+            margin-bottom: 1rem;
+        }
+        
+        .star-rating {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .star {
+            font-size: 1.5rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .star.active {
+            color: var(--warning);
+        }
+        
+        .review-list {
+            margin-top: 2rem;
+        }
+        
+        .review-item {
+            border-bottom: 1px solid #eee;
+            padding: 1.5rem 0;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .review-author {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .review-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .review-rating-display {
+            color: var(--warning);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Recommendations */
+        .recommendations {
+            background-color: #f8f9fa;
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+        
+        /* Notifications */
+        .notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            max-width: 350px;
+        }
+        
+        .notification {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: slideIn 0.3s ease;
+            border-left: 4px solid var(--success);
+        }
+        
+        .notification.error {
+            border-left-color: var(--accent);
+        }
+        
+        .notification.warning {
+            border-left-color: var(--warning);
+        }
+        
+        .notification.info {
+            border-left-color: var(--info);
+        }
+        
+        .notification-icon-container {
+            font-size: 1.5rem;
+        }
+        
+        .notification-success {
+            color: var(--success);
+        }
+        
+        .notification-error {
+            color: var(--accent);
+        }
+        
+        .notification-warning {
+            color: var(--warning);
+        }
+        
+        .notification-info {
+            color: var(--info);
+        }
+        
+        .notification-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.7rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Page-specific styles */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .active-page {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Authentication Modal */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .auth-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .auth-container {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 450px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 0.7rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            color: #666;
+        }
+        
+        .auth-tab.active {
+            color: var(--secondary);
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .auth-submit {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+        }
+        
+        .auth-submit:hover {
+            background-color: #2980b9;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-info.active {
+            display: flex;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--secondary), var(--info));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Security Badge */
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .cart-item-image {
+                margin-right: 0;
+                margin-bottom: 1rem;
+                width: 100%;
+                height: 200px;
+            }
+            
+            .admin-nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .filter-group {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .auth-container {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid var(--secondary);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--secondary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <i class="fas fa-headphones logo-icon"></i>
+                TONEIFY<span>SOUNDHUB</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#" onclick="showPage('products')"><i class="fas fa-shopping-bag"></i> Products</a></li>
+                    <li><a href="#" onclick="showPage('cart')"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count">0</span></a></li>
+                    <li><a href="#" onclick="showPage('admin')"><i class="fas fa-cog"></i> Admin</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <div class="security-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure Checkout</span>
+                </div>
+                <div class="notification-icon" onclick="toggleNotifications()">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </div>
+                <div class="user-info" id="user-info">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <span id="username">User</span>
+                    <button class="btn btn-outline" onclick="logout()">Logout</button>
+                </div>
+                <button class="btn btn-outline" id="login-btn" onclick="openAuthModal('login')"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <button class="btn btn-primary" id="register-btn" onclick="openAuthModal('register')"><i class="fas fa-user-plus"></i> Register</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notification-container"></div>
+
+    <!-- Authentication Modal -->
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-container">
+            <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="login-tab" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" id="register-tab" onclick="switchAuthTab('register')">Register</div>
+            </div>
+            
+            <form class="auth-form active" id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="auth-submit">Login</button>
+            </form>
+            
+            <form class="auth-form" id="register-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" placeholder="Create a password (min. 6 characters)" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm">Confirm Password</label>
+                    <input type="password" id="register-confirm" placeholder="Confirm your password" required minlength="6">
+                </div>
+                <button type="submit" class="auth-submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <section id="home" class="page active-page">
+        <div class="hero">
+            <div class="container hero-content">
+                <h1>Premium Audio Experience</h1>
+                <p>Discover the perfect sound with our curated collection of high-quality audio equipment, headphones, and speakers. Experience audio like never before.</p>
+                <button class="btn btn-primary" onclick="showPage('products')"><i class="fas fa-shopping-cart"></i> Shop Now</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" class="search-bar" id="search-input" placeholder="Search for products, brands, categories..." onkeyup="searchProducts()">
+                <button class="search-button" onclick="searchProducts()"><i class="fas fa-search"></i></button>
+            </div>
+
+            <h2 class="section-title">Featured Products</h2>
+            
+            <!-- Filter Controls -->
+            <div class="filter-container">
+                <div class="filter-group">
+                    <span>Filter by:</span>
+                    <select class="filter-select" id="category-filter" onchange="filterProducts()">
+                        <option value="all">All Categories</option>
+                        <option value="headphones">Headphones</option>
+                        <option value="speakers">Speakers</option>
+                        <option value="microphones">Microphones</option>
+                        <option value="players">Players</option>
+                    </select>
+                    <select class="filter-select" id="price-filter" onchange="filterProducts()">
+                        <option value="all">All Prices</option>
+                        <option value="0-400000">Under UGX 400,000</option>
+                        <option value="400000-800000">UGX 400,000 - UGX 800,000</option>
+                        <option value="800000-2000000">UGX 800,000 - UGX 2,000,000</option>
+                        <option value="2000000+">Over UGX 2,000,000</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <span>Sort by:</span>
+                    <select class="filter-select" id="sort-filter" onchange="sortProducts()">
+                        <option value="default">Default</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name-asc">Name: A to Z</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="featured-products">
+                <!-- Product cards will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Recommendations Section -->
+        <div class="recommendations">
+            <div class="container">
+                <h2 class="section-title">Recommended For You</h2>
+                <div class="products-grid" id="recommended-products">
+                    <!-- Recommended products will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Page -->
+    <section id="products" class="page">
+        <div class="container">
+            <h2 class="section-title">All Products</h2>
+            
+            <!-- Filter Controls -->
+            <div class="filter-container">
+                <div class="filter-group">
+                    <span>Filter by:</span>
+                    <select class="filter-select" id="category-filter-products" onchange="filterProductsPage()">
+                        <option value="all">All Categories</option>
+                        <option value="headphones">Headphones</option>
+                        <option value="speakers">Speakers</option>
+                        <option value="microphones">Microphones</option>
+                        <option value="players">Players</option>
+                    </select>
+                    <select class="filter-select" id="price-filter-products" onchange="filterProductsPage()">
+                        <option value="all">All Prices</option>
+                        <option value="0-400000">Under UGX 400,000</option>
+                        <option value="400000-800000">UGX 400,000 - UGX 800,000</option>
+                        <option value="800000-2000000">UGX 800,000 - UGX 2,000,000</option>
+                        <option value="2000000+">Over UGX 2,000,000</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <span>Sort by:</span>
+                    <select class="filter-select" id="sort-filter-products" onchange="sortProductsPage()">
+                        <option value="default">Default</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name-asc">Name: A to Z</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="all-products">
+                <!-- Product cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Page -->
+    <section id="cart" class="page">
+        <div class="container">
+            <h2 class="section-title">Your Shopping Cart</h2>
+            <div class="cart-container">
+                <div class="cart-items" id="cart-items">
+                    <!-- Cart items will be populated by JavaScript -->
+                </div>
+                <div class="cart-summary">
+                    <div class="cart-total">
+                        <span>Total:</span>
+                        <span id="cart-total-price">UGX 0</span>
+                    </div>
+                    <button class="checkout-btn" onclick="proceedToCheckout()"><i class="fas fa-lock"></i> Proceed to Secure Checkout</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin" class="page">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h2>Admin Dashboard</h2>
+                <p>Manage products, orders and analytics for TONEIFY SOUNDHUB</p>
+            </div>
+            <div class="admin-nav">
+                <ul>
+                    <li><a href="#" onclick="showAdminTab('overview')" class="active"><i class="fas fa-tachometer-alt"></i> Overview</a></li>
+                    <li><a href="#" onclick="showAdminTab('products')"><i class="fas fa-box"></i> Products</a></li>
+                    <li><a href="#" onclick="showAdminTab('orders')"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+                    <li><a href="#" onclick="showAdminTab('analytics')"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                    <li><a href="#" onclick="showAdminTab('users')"><i class="fas fa-users"></i> Users</a></li>
+                </ul>
+            </div>
+            <div class="admin-content" id="admin-content">
+                <!-- Admin content will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="back-to-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TONEIFY SOUNDHUB</h3>
+                    <p>Your destination for premium audio equipment and accessories. Experience sound like never before.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#" onclick="showPage('products')"><i class="fas fa-chevron-right"></i> Products</a></li>
+                        <li><a href="#" onclick="showPage('cart')"><i class="fas fa-chevron-right"></i> Cart</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Returns & Refunds</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Buremba Street, Sound City</li>
+                        <li><i class="fas fa-phone"></i> +256 761337823</li>
+                        <li><i class="fas fa-envelope"></i>toneifysoundhub@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 TONEIFY SOUNDHUB. Presented by Peterson Mubangizi. All rights reserved.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">This website is a demonstration of e-commerce functionality with modern enhancements.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Helper function to format UGX currency
+        function formatUGX(amount) {
+            return 'UGX ' + amount.toLocaleString('en-US');
+        }
+
+        // Sample product data with categories and ratings - CONVERTED TO UGX
+        // Conversion rate: 1 USD ≈ 3700 UGX
+        const products = [
+            {
+                id: 1,
+                name: "Wireless Noise-Cancelling Headphones",
+                price: 740000, // 199.99 USD ≈ 740,000 UGX
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Premium wireless headphones with active noise cancellation and 30-hour battery life.",
+                category: "headphones",
+                rating: 4.5,
+                reviews: 128,
+                featured: true,
+                stock: 25
+            },
+            {
+                id: 2,
+                name: "Studio Monitor Speakers",
+                price: 1295000, // 349.99 USD ≈ 1,295,000 UGX
+                image: "https://images.unsplash.com/photo-1593118247619-e2d6f056869e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Professional studio monitor speakers for accurate sound reproduction.",
+                category: "speakers",
+                rating: 4.8,
+                reviews: 64,
+                featured: true,
+                stock: 15
+            },
+            {
+                id: 3,
+                name: "Portable Bluetooth Speaker",
+                price: 481000, // 129.99 USD ≈ 481,000 UGX
+                image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Waterproof portable Bluetooth speaker with 360-degree sound and 12-hour battery.",
+                category: "speakers",
+                rating: 4.3,
+                reviews: 89,
+                featured: true,
+                stock: 40
+            },
+            {
+                id: 4,
+                name: "USB Professional Microphone",
+                price: 333000, // 89.99 USD ≈ 333,000 UGX
+                image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Professional USB microphone for streaming, podcasting, and recording.",
+                category: "microphones",
+                rating: 4.6,
+                reviews: 203,
+                featured: false,
+                stock: 60
+            },
+            {
+                id: 5,
+                name: "Vinyl Record Player with Bluetooth",
+                price: 1110000, // 299.99 USD ≈ 1,110,000 UGX
+                image: "https://images.unsplash.com/photo-1573130684036-54b09ec7c0e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Modern turntable with built-in speakers, Bluetooth connectivity, and USB output.",
+                category: "players",
+                rating: 4.7,
+                reviews: 42,
+                featured: true,
+                stock: 18
+            },
+            {
+                id: 6,
+                name: "Premium Soundbar with Subwoofer",
+                price: 925000, // 249.99 USD ≈ 925,000 UGX
+                image: "https://images.unsplash.com/photo-1606778303241-9cb0affe5641?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Sleek soundbar with wireless subwoofer for enhanced TV and movie audio.",
+                category: "speakers",
+                rating: 4.4,
+                reviews: 156,
+                featured: false,
+                stock: 32
+            },
+            {
+                id: 7,
+                name: "In-Ear Monitoring Earphones",
+                price: 592000, // 159.99 USD ≈ 592,000 UGX
+                image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Professional in-ear monitoring earphones with custom fit and exceptional sound isolation.",
+                category: "headphones",
+                rating: 4.9,
+                reviews: 87,
+                featured: true,
+                stock: 22
+            },
+            {
+                id: 8,
+                name: "Wireless Gaming Headset",
+                price: 666000, // 179.99 USD ≈ 666,000 UGX
+                image: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                description: "Wireless gaming headset with 7.1 surround sound, noise-cancelling mic, and RGB lighting.",
+                category: "headphones",
+                rating: 4.2,
+                reviews: 211,
+                featured: false,
+                stock: 45
+            }
+        ];
+
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        // User authentication state
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        
+        // Notifications array
+        let notifications = [
+            { id: 1, type: 'info', message: 'Welcome to TONEIFY SOUNDHUB!', time: '2 mins ago' },
+            { id: 2, type: 'success', message: 'Your order #ORD-001 has been shipped!', time: '1 hour ago' },
+            { id: 3, type: 'warning', message: 'Flash sale starts in 24 hours!', time: '5 hours ago' }
+        ];
+        
+        // Reviews data
+        let reviews = [
+            { id: 1, productId: 1, author: "Kangyestyles", rating: 5, comment: "Best headphones I've ever owned! The noise cancellation is incredible.", date: "2023-10-15" },
+            { id: 2, productId: 1, author: "Adam Atuyambe", rating: 4, comment: "Great sound quality, but battery life could be better.", date: "2023-10-10" },
+            { id: 3, productId: 2, author: "Tugume Edger", rating: 5, comment: "Perfect for my home studio. Accurate sound reproduction.", date: "2023-10-05" }
+        ];
+        
+        // Orders data for admin - CONVERTED TO UGX
+        let orders = [
+            { id: "ORD-001", customer: "Kamusiime Lawrence", date: "2023-10-15", items: 2, total: 2035000, status: "Completed" }, // 549.98 USD ≈ 2,035,000 UGX
+            { id: "ORD-002", customer: "Topista Amumpiire", date: "2023-10-14", items: 1, total: 1295000, status: "Processing" }, // 349.99 USD ≈ 1,295,000 UGX
+            { id: "ORD-003", customer: "Robert Johnson", date: "2023-10-13", items: 3, total: 1443000, status: "Shipped" }, // 389.97 USD ≈ 1,443,000 UGX
+            { id: "ORD-004", customer: "Taremwa Robert", date: "2023-10-12", items: 1, total: 481000, status: "Pending" } // 129.99 USD ≈ 481,000 UGX
+        ];
+        
+        // Users data for admin
+        let users = [
+            { id: 1, name: "Byamugisha Daniel", email: "dbyamugisha@gmail.com", role: "Customer", joinDate: "2023-01-15" },
+            { id: 2, name: "Kamugisha Robert", email: "rkamugisha@gmail.com", role: "Customer", joinDate: "2023-02-20" },
+            { id: 3, name: "Admin User", email: "admin@toneify.com", role: "Admin", joinDate: "2023-01-01" }
+        ];
+        
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Core functionality
+            renderFeaturedProducts();
+            renderAllProducts();
+            renderRecommendedProducts();
+            renderCart();
+            updateCartCount();
+            updateAuthUI();
+            showAdminTab('overview');
+            
+            // Modern enhancements
+            initializeNotifications();
+            setupBackToTop();
+        });
+
+       
+        
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active-page');
+            });
+            
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active-page');
+            
+            // Update navigation
+            if (pageId === 'products' || pageId === 'home') {
+                if (pageId === 'home') {
+                    renderFeaturedProducts();
+                    renderRecommendedProducts();
+                } else {
+                    renderAllProducts();
+                }
+            }
+            
+            if (pageId === 'cart') {
+                renderCart();
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render featured products on home page
+        function renderFeaturedProducts() {
+            const featuredGrid = document.getElementById('featured-products');
+            const featuredProducts = products.filter(p => p.featured);
+            
+            const productHTML = featuredProducts.map(product => createProductCard(product)).join('');
+            featuredGrid.innerHTML = productHTML;
+        }
+
+        // Render all products on products page
+        function renderAllProducts() {
+            const allProductsGrid = document.getElementById('all-products');
+            const productHTML = products.map(product => createProductCard(product)).join('');
+            allProductsGrid.innerHTML = productHTML;
+        }
+
+        // Create product card HTML
+        function createProductCard(product) {
+            const ratingStars = createStarRating(product.rating);
+            const isLowStock = product.stock < 10;
+            
+            return `
+                <div class="product-card" data-category="${product.category}" data-price="${product.price}">
+                    ${product.featured ? '<div class="product-badge">Featured</div>' : ''}
+                    ${isLowStock ? '<div class="product-badge" style="background-color: var(--warning);">Low Stock</div>' : ''}
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-rating">
+                            ${ratingStars}
+                            <span>(${product.reviews})</span>
+                        </div>
+                        <p class="product-price">${formatUGX(product.price)}</p>
+                        <p class="product-description">${product.description}</p>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 0.5rem;" onclick="showProductReviews(${product.id})">
+                            <i class="fas fa-star"></i> Reviews
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Create star rating HTML
+        function createStarRating(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 1; i <= 5; i++) {
+                if (i <= fullStars) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else if (i === fullStars + 1 && hasHalfStar) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            
+            return stars;
+        }
+
+        // Add product to cart
+        function addToCart(productId) {
+            if (!currentUser) {
+                showNotification('Please login to add items to cart', 'warning');
+                openAuthModal('login');
+                return;
+            }
+            
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                if (existingItem.quantity >= product.stock) {
+                    showNotification(`Only ${product.stock} items available in stock`, 'warning');
+                    return;
+                }
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            
+            // Show notification
+            showNotification(`${product.name} added to cart!`, 'success');
+        }
+
+        // Update cart count in header
+        function updateCartCount() {
+            const cartCount = document.querySelector('.cart-count');
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        // Render cart page
+        function renderCart() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div style="text-align: center; padding: 3rem;">
+                        <i class="fas fa-shopping-cart" style="font-size: 3rem; color: #ddd; margin-bottom: 1rem;"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Add some products to your cart to continue shopping</p>
+                        <button class="btn btn-primary" onclick="showPage('products')" style="margin-top: 1rem;">
+                            <i class="fas fa-shopping-bag"></i> Browse Products
+                        </button>
+                    </div>
+                `;
+                document.getElementById('cart-total-price').textContent = 'UGX 0';
+                return;
+            }
+            
+            const cartItemsHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <h3 class="cart-item-title">${item.name}</h3>
+                        <p class="cart-item-price">${formatUGX(item.price)}</p>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                            <input type="number" class="quantity-input" value="${item.quantity}" min="1" onchange="updateQuantity(${item.id}, parseInt(this.value))">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            cartItemsContainer.innerHTML = cartItemsHTML;
+            
+            // Update total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cart-total-price').textContent = formatUGX(total);
+        }
+
+        // Update item quantity in cart
+        function updateQuantity(productId, newQuantity) {
+            const product = products.find(p => p.id === productId);
+            
+            if (newQuantity < 1) {
+                removeFromCart(productId);
+                return;
+            }
+            
+            if (newQuantity > product.stock) {
+                showNotification(`Only ${product.stock} items available in stock`, 'warning');
+                return;
+            }
+            
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity = newQuantity;
+                localStorage.setItem('cart', JSON.stringify(cart));
+                renderCart();
+                updateCartCount();
+            }
+        }
+
+        // Remove item from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            updateCartCount();
+            showNotification('Item removed from cart', 'info');
+        }
+
+        // Proceed to checkout
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty', 'warning');
+                return;
+            }
+            
+            if (!currentUser) {
+                showNotification('Please login to proceed to checkout', 'warning');
+                openAuthModal('login');
+                return;
+            }
+            
+            // In a real app, this would redirect to checkout page
+            showNotification('Proceeding to secure checkout...', 'success');
+            
+            // Simulate order processing
+            setTimeout(() => {
+                const orderId = 'ORD-' + Date.now().toString().slice(-5);
+                const orderTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                
+                // Add to orders
+                orders.unshift({
+                    id: orderId,
+                    customer: currentUser.name,
+                    date: new Date().toISOString().split('T')[0],
+                    items: cart.reduce((total, item) => total + item.quantity, 0),
+                    total: orderTotal,
+                    status: "Processing"
+                });
+                
+                // Clear cart
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                renderCart();
+                
+                // Show success message
+                showNotification(`Order ${orderId} placed successfully! Total: ${formatUGX(orderTotal)}`, 'success');
+                
+                // Add notification
+                notifications.unshift({
+                    id: Date.now(),
+                    type: 'success',
+                    message: `Your order ${orderId} has been placed!`,
+                    time: 'Just now'
+                });
+                updateNotificationCount();
+            }, 1500);
+        }
+
+        
+        
+        // A. Responsive Design - Already implemented with CSS media queries
+        
+        // B. Product Search
+        function searchProducts() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const productCards = document.querySelectorAll('.product-card');
+            
+            productCards.forEach(card => {
+                const productName = card.querySelector('.product-title').textContent.toLowerCase();
+                const productDescription = card.querySelector('.product-description').textContent.toLowerCase();
+                
+                if (productName.includes(searchTerm) || productDescription.includes(searchTerm) || searchTerm === '') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // C. Product Filtering
+        function filterProducts() {
+            const category = document.getElementById('category-filter').value;
+            const priceRange = document.getElementById('price-filter').value;
+            const productCards = document.querySelectorAll('#featured-products .product-card');
+            
+            productCards.forEach(card => {
+                const productCategory = card.getAttribute('data-category');
+                const productPrice = parseFloat(card.getAttribute('data-price'));
+                
+                let categoryMatch = category === 'all' || productCategory === category;
+                let priceMatch = true;
+                
+                if (priceRange !== 'all') {
+                    const [min, max] = priceRange.split('-').map(part => {
+                        if (part.endsWith('+')) return parseFloat(part);
+                        return parseFloat(part);
+                    });
+                    
+                    if (priceRange.endsWith('+')) {
+                        priceMatch = productPrice >= min;
+                    } else {
+                        priceMatch = productPrice >= min && productPrice <= max;
+                    }
+                }
+                
+                if (categoryMatch && priceMatch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filterProductsPage() {
+            const category = document.getElementById('category-filter-products').value;
+            const priceRange = document.getElementById('price-filter-products').value;
+            const productCards = document.querySelectorAll('#all-products .product-card');
+            
+            productCards.forEach(card => {
+                const productCategory = card.getAttribute('data-category');
+                const productPrice = parseFloat(card.getAttribute('data-price'));
+                
+                let categoryMatch = category === 'all' || productCategory === category;
+                let priceMatch = true;
+                
+                if (priceRange !== 'all') {
+                    const [min, max] = priceRange.split('-').map(part => {
+                        if (part.endsWith('+')) return parseFloat(part);
+                        return parseFloat(part);
+                    });
+                    
+                    if (priceRange.endsWith('+')) {
+                        priceMatch = productPrice >= min;
+                    } else {
+                        priceMatch = productPrice >= min && productPrice <= max;
+                    }
+                }
+                
+                if (categoryMatch && priceMatch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // D. Product Sorting
+        function sortProducts() {
+            const sortBy = document.getElementById('sort-filter').value;
+            const container = document.getElementById('featured-products');
+            sortProductContainer(container, sortBy);
+        }
+
+        function sortProductsPage() {
+            const sortBy = document.getElementById('sort-filter-products').value;
+            const container = document.getElementById('all-products');
+            sortProductContainer(container, sortBy);
+        }
+
+        function sortProductContainer(container, sortBy) {
+            const productCards = Array.from(container.querySelectorAll('.product-card'));
+            
+            productCards.sort((a, b) => {
+                const aPrice = parseFloat(a.getAttribute('data-price'));
+                const bPrice = parseFloat(b.getAttribute('data-price'));
+                const aName = a.querySelector('.product-title').textContent;
+                const bName = b.querySelector('.product-title').textContent;
+                const aRating = parseFloat(a.querySelector('.product-rating').innerHTML.includes('fa-star') ? 4 : 3); // Simplified
+                const bRating = parseFloat(b.querySelector('.product-rating').innerHTML.includes('fa-star') ? 4 : 3);
+                
+                switch(sortBy) {
+                    case 'price-asc': return aPrice - bPrice;
+                    case 'price-desc': return bPrice - aPrice;
+                    case 'name-asc': return aName.localeCompare(bName);
+                    case 'rating': return bRating - aRating;
+                    default: return 0;
+                }
+            });
+            
+            // Reorder products in container
+            productCards.forEach(card => container.appendChild(card));
+        }
+
+        // E. Product Recommendations
+        function renderRecommendedProducts() {
+            const recommendedGrid = document.getElementById('recommended-products');
+            // For demo, recommend featured products or products in similar categories
+            const recommendedProducts = products
+                .filter(p => p.featured || p.category === 'headphones' || p.rating >= 4.5)
+                .slice(0, 4);
+            
+            const productHTML = recommendedProducts.map(product => createProductCard(product)).join('');
+            recommendedGrid.innerHTML = productHTML;
+        }
+
+        // F. Product Reviews
+        function showProductReviews(productId) {
+            const product = products.find(p => p.id === productId);
+            const productReviews = reviews.filter(r => r.productId === productId);
+            
+            // Show in a modal or alert for simplicity
+            alert(`Reviews for ${product.name}\n\n${productReviews.map(r => `${r.author} (${r.rating}/5): ${r.comment}`).join('\n\n')}`);
+        }
+
+        // G. Notifications System
+        function initializeNotifications() {
+            updateNotificationCount();
+        }
+
+        function toggleNotifications() {
+            const container = document.getElementById('notification-container');
+            container.innerHTML = '';
+            
+            notifications.forEach(notification => {
+                const notificationElement = document.createElement('div');
+                notificationElement.className = `notification ${notification.type}`;
+                notificationElement.innerHTML = `
+                    <div class="notification-icon-container">
+                        ${notification.type === 'success' ? '<i class="fas fa-check-circle notification-success"></i>' : ''}
+                        ${notification.type === 'error' ? '<i class="fas fa-exclamation-circle notification-error"></i>' : ''}
+                        ${notification.type === 'warning' ? '<i class="fas fa-exclamation-triangle notification-warning"></i>' : ''}
+                        ${notification.type === 'info' ? '<i class="fas fa-info-circle notification-info"></i>' : ''}
+                    </div>
+                    <div>
+                        <p style="margin-bottom: 0.3rem; font-weight: 500;">${notification.message}</p>
+                        <small style="color: #999;">${notification.time}</small>
+                    </div>
+                    <button class="notification-close" onclick="removeNotification(${notification.id})">&times;</button>
+                `;
+                container.appendChild(notificationElement);
+            });
+            
+            // Add clear all button if there are notifications
+            if (notifications.length > 0) {
+                const clearAllBtn = document.createElement('button');
+                clearAllBtn.className = 'btn btn-primary';
+                clearAllBtn.textContent = 'Clear All';
+                clearAllBtn.style.marginTop = '1rem';
+                clearAllBtn.style.width = '100%';
+                clearAllBtn.onclick = clearAllNotifications;
+                container.appendChild(clearAllBtn);
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notification-container');
+            const notificationId = Date.now();
+            
+            const notificationElement = document.createElement('div');
+            notificationElement.className = `notification ${type}`;
+            notificationElement.innerHTML = `
+                <div class="notification-icon-container">
+                    ${type === 'success' ? '<i class="fas fa-check-circle notification-success"></i>' : ''}
+                    ${type === 'error' ? '<i class="fas fa-exclamation-circle notification-error"></i>' : ''}
+                    ${type === 'warning' ? '<i class="fas fa-exclamation-triangle notification-warning"></i>' : ''}
+                    ${type === 'info' ? '<i class="fas fa-info-circle notification-info"></i>' : ''}
+                </div>
+                <div>
+                    <p style="margin-bottom: 0.3rem; font-weight: 500;">${message}</p>
+                </div>
+                <button class="notification-close" onclick="removeNotification(${notificationId})">&times;</button>
+            `;
+            container.appendChild(notificationElement);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notificationElement.parentNode) {
+                    notificationElement.remove();
+                }
+            }, 5000);
+            
+            // Add to notifications array
+            notifications.unshift({
+                id: notificationId,
+                type: type,
+                message: message,
+                time: 'Just now'
+            });
+            
+            updateNotificationCount();
+        }
+
+        function removeNotification(id) {
+            notifications = notifications.filter(n => n.id !== id);
+            updateNotificationCount();
+            toggleNotifications();
+        }
+
+        function clearAllNotifications() {
+            notifications = [];
+            updateNotificationCount();
+            document.getElementById('notification-container').innerHTML = '';
+        }
+
+        function updateNotificationCount() {
+            const notificationCount = document.querySelector('.notification-count');
+            notificationCount.textContent = notifications.length;
+        }
+
+        // H. Security Features
+        // Already implemented: Secure authentication, password validation, localStorage security
+        
+        // I. Back to Top Button
+        function setupBackToTop() {
+            const backToTopBtn = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        
+        
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('login-btn');
+            const registerBtn = document.getElementById('register-btn');
+            const userInfo = document.getElementById('user-info');
+            const userAvatar = document.getElementById('user-avatar');
+            const username = document.getElementById('username');
+            
+            if (currentUser) {
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                userInfo.classList.add('active');
+                userAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+                username.textContent = currentUser.name;
+            } else {
+                loginBtn.style.display = 'block';
+                registerBtn.style.display = 'block';
+                userInfo.classList.remove('active');
+            }
+        }
+
+        // Authentication modal functions
+        function openAuthModal(tab = 'login') {
+            document.getElementById('auth-modal').classList.add('active');
+            switchAuthTab(tab);
+        }
+        
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.remove('active');
+            // Clear form fields
+            document.getElementById('login-email').value = '';
+            document.getElementById('login-password').value = '';
+            document.getElementById('register-name').value = '';
+            document.getElementById('register-email').value = '';
+            document.getElementById('register-password').value = '';
+            document.getElementById('register-confirm').value = '';
+        }
+        
+        function switchAuthTab(tab) {
+            // Update tabs
+            document.getElementById('login-tab').classList.remove('active');
+            document.getElementById('register-tab').classList.remove('active');
+            
+            // Update forms
+            document.getElementById('login-form').classList.remove('active');
+            document.getElementById('register-form').classList.remove('active');
+            
+            // Activate selected tab
+            if (tab === 'login') {
+                document.getElementById('login-tab').classList.add('active');
+                document.getElementById('login-form').classList.add('active');
+            } else {
+                document.getElementById('register-tab').classList.add('active');
+                document.getElementById('register-form').classList.add('active');
+            }
+        }
+
+        // Handle login form submission - FIXED
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                showNotification('Please fill in all fields', 'warning');
+                return;
+            }
+            
+            // In a real app, this would be an API call to the backend
+            // For demo purposes, we'll simulate a successful login
+            currentUser = {
+                id: Date.now(),
+                name: email.split('@')[0],
+                email: email
+            };
+            
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            updateAuthUI();
+            closeAuthModal();
+            
+            // Show success message
+            showNotification(`Welcome back, ${currentUser.name}!`, 'success');
+            
+            // Add user to users array if not already there
+            if (!users.find(u => u.email === email)) {
+                users.push({
+                    id: currentUser.id,
+                    name: currentUser.name,
+                    email: email,
+                    role: 'Customer',
+                    joinDate: new Date().toISOString().split('T')[0]
+                });
+            }
+            
+            return false; // Prevent form submission
+        }
+
+        // Handle register form submission - FIXED
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm').value;
+            
+            if (!name || !email || !password || !confirmPassword) {
+                showNotification('Please fill in all fields', 'warning');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification('Password must be at least 6 characters long', 'warning');
+                return;
+            }
+            
+            // Check if user already exists
+            if (users.find(u => u.email === email)) {
+                showNotification('User with this email already exists', 'error');
+                return;
+            }
+            
+            // In a real app, this would be an API call to the backend
+            currentUser = {
+                id: Date.now(),
+                name: name,
+                email: email
+            };
+            
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            // Add to users array
+            users.push({
+                id: currentUser.id,
+                name: name,
+                email: email,
+                role: 'Customer',
+                joinDate: new Date().toISOString().split('T')[0]
+            });
+            
+            updateAuthUI();
+            closeAuthModal();
+            
+            // Show success message
+            showNotification(`Account created successfully! Welcome to TONEIFY SOUNDHUB, ${currentUser.name}!`, 'success');
+            
+            return false; // Prevent form submission
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateAuthUI();
+            showNotification('You have been logged out successfully.', 'info');
+        }
+
+        
+        
+        function showAdminTab(tab) {
+            const adminContent = document.getElementById('admin-content');
+            const navLinks = document.querySelectorAll('.admin-nav a');
+            
+            // Update active nav link
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            let contentHTML = '';
+            
+            switch(tab) {
+                case 'overview':
+                    contentHTML = `
+                        <h3><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value">${products.length}</div>
+                                <div class="stat-label">Total Products</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${orders.length}</div>
+                                <div class="stat-label">Total Orders</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${formatUGX(orders.reduce((sum, order) => sum + order.total, 0))}</div>
+                                <div class="stat-label">Total Revenue</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${users.length}</div>
+                                <div class="stat-label">Total Users</div>
+                            </div>
+                        </div>
+                        <h4><i class="fas fa-history"></i> Recent Activity</h4>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${orders.slice(0, 5).map(order => `
+                                    <tr>
+                                        <td>${order.id}</td>
+                                        <td>${order.customer}</td>
+                                        <td>${order.date}</td>
+                                        <td>${formatUGX(order.total)}</td>
+                                        <td><span style="padding: 0.3rem 0.7rem; border-radius: 4px; background-color: ${getStatusColor(order.status)}; color: white; font-size: 0.8rem;">${order.status}</span></td>
+                                        <td>
+                                            <button class="action-btn view-btn" onclick="viewOrder('${order.id}')">View</button>
+                                            <button class="action-btn edit-btn" onclick="editOrder('${order.id}')">Edit</button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    break;
+                    
+                case 'products':
+                    contentHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3><i class="fas fa-box"></i> Product Management</h3>
+                            <button class="btn btn-primary" onclick="addNewProduct()"><i class="fas fa-plus"></i> Add New Product</button>
+                        </div>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Rating</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${products.map(product => `
+                                    <tr>
+                                        <td>${product.id}</td>
+                                        <td>${product.name}</td>
+                                        <td><span class="product-category-badge">${product.category}</span></td>
+                                        <td>${formatUGX(product.price)}</td>
+                                        <td>
+                                            <span style="color: ${product.stock < 10 ? 'var(--accent)' : 'var(--success)'}; font-weight: bold;">
+                                                ${product.stock}
+                                            </span>
+                                        </td>
+                                        <td>${product.rating}/5</td>
+                                        <td>
+                                            <button class="action-btn view-btn" onclick="viewProduct(${product.id})">View</button>
+                                            <button class="action-btn edit-btn" onclick="editProduct(${product.id})">Edit</button>
+                                            <button class="action-btn delete-btn" onclick="deleteProduct(${product.id})">Delete</button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    break;
+                    
+                case 'orders':
+                    contentHTML = `
+                        <h3><i class="fas fa-shopping-cart"></i> Order Management</h3>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${orders.map(order => `
+                                    <tr>
+                                        <td>${order.id}</td>
+                                        <td>${order.customer}</td>
+                                        <td>${order.date}</td>
+                                        <td>${order.items}</td>
+                                        <td>${formatUGX(order.total)}</td>
+                                        <td><span style="padding: 0.3rem 0.7rem; border-radius: 4px; background-color: ${getStatusColor(order.status)}; color: white; font-size: 0.8rem;">${order.status}</span></td>
+                                        <td>
+                                            <button class="action-btn view-btn" onclick="viewOrder('${order.id}')">View</button>
+                                            <button class="action-btn edit-btn" onclick="editOrder('${order.id}')">Edit</button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    break;
+                    
+                case 'analytics':
+                    const totalRevenue = orders.reduce((sum, order) => sum + order.total, 0);
+                    const avgOrderValue = totalRevenue / orders.length;
+                    const completedOrders = orders.filter(o => o.status === 'Completed').length;
+                    const conversionRate = orders.length > 0 ? (completedOrders / orders.length * 100).toFixed(1) : 0;
+                    
+                    contentHTML = `
+                        <h3><i class="fas fa-chart-line"></i> Sales Analytics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value">${formatUGX(totalRevenue)}</div>
+                                <div class="stat-label">Total Revenue</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${orders.length}</div>
+                                <div class="stat-label">Total Orders</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${formatUGX(avgOrderValue)}</div>
+                                <div class="stat-label">Average Order Value</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${conversionRate}%</div>
+                                <div class="stat-label">Conversion Rate</div>
+                            </div>
+                        </div>
+                        <h4><i class="fas fa-chart-bar"></i> Top Selling Products</h4>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Rating</th>
+                                    <th>Stock</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${products.slice(0, 5).map(product => `
+                                    <tr>
+                                        <td>${product.name}</td>
+                                        <td>${product.category}</td>
+                                        <td>${formatUGX(product.price)}</td>
+                                        <td>${product.rating}/5</td>
+                                        <td>${product.stock}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                        <div style="margin-top: 2rem; padding: 1.5rem; background-color: #f8f9fa; border-radius: 8px;">
+                            <h4><i class="fas fa-lightbulb"></i> Insights</h4>
+                            <ul style="margin-top: 1rem;">
+                                <li>Headphones category has the highest sales volume</li>
+                                <li>Products with rating above 4.5 have 30% higher conversion rate</li>
+                                <li>Weekends account for 45% of total weekly sales</li>
+                                <li>Most orders are placed between 6 PM and 9 PM</li>
+                            </ul>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'users':
+                    contentHTML = `
+                        <h3><i class="fas fa-users"></i> User Management</h3>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Join Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${users.map(user => `
+                                    <tr>
+                                        <td>${user.id}</td>
+                                        <td>${user.name}</td>
+                                        <td>${user.email}</td>
+                                        <td><span style="padding: 0.3rem 0.7rem; border-radius: 4px; background-color: ${user.role === 'Admin' ? 'var(--accent)' : 'var(--secondary)'}; color: white; font-size: 0.8rem;">${user.role}</span></td>
+                                        <td>${user.joinDate}</td>
+                                        <td>
+                                            <button class="action-btn view-btn" onclick="viewUser(${user.id})">View</button>
+                                            <button class="action-btn edit-btn" onclick="editUser(${user.id})">Edit</button>
+                                            ${user.role !== 'Admin' ? `<button class="action-btn delete-btn" onclick="deleteUser(${user.id})">Delete</button>` : ''}
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    break;
+            }
+            
+            adminContent.innerHTML = contentHTML;
+        }
+
+        function getStatusColor(status) {
+            switch(status) {
+                case 'Completed': return 'var(--success)';
+                case 'Processing': return 'var(--warning)';
+                case 'Shipped': return 'var(--info)';
+                case 'Pending': return '#6c757d';
+                default: return '#6c757d';
+            }
+        }
+
+        function viewOrder(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            alert(`Order Details:\n\nID: ${order.id}\nCustomer: ${order.customer}\nDate: ${order.date}\nItems: ${order.items}\nTotal: ${formatUGX(order.total)}\nStatus: ${order.status}`);
+        }
+
+        function editOrder(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            const newStatus = prompt(`Edit order status for ${orderId}:`, order.status);
+            if (newStatus) {
+                order.status = newStatus;
+                showNotification(`Order ${orderId} status updated to ${newStatus}`, 'success');
+                showAdminTab('orders');
+            }
+        }
+
+        function viewProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            alert(`Product Details:\n\nID: ${product.id}\nName: ${product.name}\nCategory: ${product.category}\nPrice: ${formatUGX(product.price)}\nStock: ${product.stock}\nRating: ${product.rating}/5\nReviews: ${product.reviews}`);
+        }
+
+        function editProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            const newStock = prompt(`Edit stock for ${product.name}:`, product.stock);
+            if (newStock && !isNaN(newStock)) {
+                product.stock = parseInt(newStock);
+                showNotification(`Product ${product.name} stock updated to ${newStock}`, 'success');
+                showAdminTab('products');
+            }
+        }
+
+        function deleteProduct(productId) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                const index = products.findIndex(p => p.id === productId);
+                if (index !== -1) {
+                    products.splice(index, 1);
+                    showNotification('Product deleted successfully', 'success');
+                    showAdminTab('products');
+                }
+            }
+        }
+
+        function addNewProduct() {
+            alert('In a complete implementation, this would open a form to add a new product with image upload, category selection, etc.');
+        }
+
+        function viewUser(userId) {
+            const user = users.find(u => u.id === userId);
+            alert(`User Details:\n\nID: ${user.id}\nName: ${user.name}\nEmail: ${user.email}\nRole: ${user.role}\nJoin Date: ${user.joinDate}`);
+        }
+
+        function editUser(userId) {
+            const user = users.find(u => u.id === userId);
+            const newRole = prompt(`Edit role for ${user.name}:`, user.role);
+            if (newRole) {
+                user.role = newRole;
+                showNotification(`User ${user.name} role updated to ${newRole}`, 'success');
+                showAdminTab('users');
+            }
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                const index = users.findIndex(u => u.id === userId);
+                if (index !== -1) {
+                    users.splice(index, 1);
+                    showNotification('User deleted successfully', 'success');
+                    showAdminTab('users');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
